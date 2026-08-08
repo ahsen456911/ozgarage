@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÖZ 41 GARAGE | Profesyonel Teknik Servis</title>
+    <style>
+        :root {
+            --primary: #09090b;
+            --secondary: #141417;
+            --accent: #e11d48;
+            --accent-hover: #be123c;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            -webkit-font-smoothing: antialiased;
+            /* Boşluk hissini yok eden ince teknik arka plan deseni */
+            background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 100px 100px;
+            background-color: #fcfdfe;
+        }
+
+        header {
+            background-color: var(--primary);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid var(--accent);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--white);
+            letter-spacing: 0.5px;
+        }
+
+        .logo span { color: var(--accent); }
+
+        nav { display: flex; gap: 8px; }
+
+        nav a {
+            color: #9ca3af;
+            text-decoration: none;
+            padding: 10px 18px;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--white);
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        .page.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero {
+            background: linear-gradient(rgba(10, 10, 12, 0.82), rgba(20, 20, 23, 0.95)), url('https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            min-height: 55vh;
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero h1 {
+            font-size: 46px;
+            font-weight: 800;
+            margin-bottom: 18px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span { color: var(--accent); }
+
+        .hero p {
+            font-size: 18px;
+            color: #9ca3af;
+            margin-bottom: 35px;
+            max-width: 650px;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            font-size: 15px;
+            font-weight: 700;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .btn-primary { background-color: var(--accent); color: var(--white); }
+        .btn-primary:hover { background-color: var(--accent-hover); transform: translateY(-2px); }
+        .btn-secondary { background-color: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.3); margin-left: 12px; }
+        .btn-secondary:hover { background-color: var(--white); color: var(--primary); transform: translateY(-2px); }
+
+        .stats-bar {
+            background-color: var(--white);
+            border-bottom: 1px solid var(--border);
+            padding: 25px 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            text-align: center;
+        }
+
+        .stat-item h3 { font-size: 32px; font-weight: 800; color: var(--accent); }
+        .stat-item p { font-size: 14px; color: var(--text-light); font-weight: 600; }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-header { margin-bottom: 45px; }
+        .section-header h2 { font-size: 30px; font-weight: 800; color: var(--primary); }
+        .section-header p { font-size: 16px; color: var(--text-light); margin-top: 6px; }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 35px 30px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            transition: all 0.2s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-3px);
+            border-color: #cbd5e1;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.04);
+        }
+
+        .service-icon { font-size: 32px; margin-bottom: 15px; display: inline-block; }
+        .service-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+        .service-card p { color: var(--text-light); font-size: 14px; line-height: 1.6; }
+
+        .two-column-block {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            margin: 80px 0;
+        }
+
+        .side-image {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .cta-strip {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            padding: 50px 20px;
+            text-align: center;
+            margin: 60px 0;
+        }
+        .cta-strip h3 { font-size: 26px; font-weight: 800; margin-bottom: 10px; }
+        .cta-strip h3 span { color: var(--accent); }
+        .cta-strip p { color: #9ca3af; font-size: 15px; margin-bottom: 20px; }
+
+        /* SSS Alanı */
+        .faq-item {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            margin-bottom: 12px;
+            padding: 18px 24px;
+        }
+        .faq-item details summary {
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            outline: none;
+            color: var(--primary);
+        }
+        .faq-item details p {
+            margin-top: 10px;
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 35px;
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: 35px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; background-color: #f8fafc;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--accent); background-color: #fff; outline: none;
+        }
+
+        .map-container {
+            width: 100%; height: 100%; min-height: 400px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border);
+        }
+        .map-container iframe { width: 100%; height: 100%; border: 0; }
+
+        /* Kurumsal Footer */
+        footer {
+            background-color: var(--primary);
+            color: #9ca3af;
+            padding: 50px 20px;
+            border-top: 3px solid var(--accent);
+            margin-top: 80px;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .footer-col h4 { color: var(--white); font-size: 16px; margin-bottom: 15px; font-weight: 700; }
+        .footer-col p { margin-bottom: 8px; line-height: 1.5; }
+        .footer-col span { color: var(--accent); font-weight: bold; }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 40px auto 0 auto;
+            padding-top: 20px;
+            border-top: 1px solid #27272a;
+            text-align: center;
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container { flex-direction: column; gap: 12px; }
+            .hero h1 { font-size: 32px; }
+            .stats-container, .two-column-block, .contact-wrapper, .footer-grid { grid-template-columns: 1fr; gap: 25px; }
+            .side-image { height: 250px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">ÖZ 41 <span>GARAGE</span></div>
+            <nav>
+                <a onclick="showPage('home')" id="nav-home" class="active">Ana Sayfa</a>
+                <a onclick="showPage('about')" id="nav-about">Hizmet Standartları</a>
+                <a onclick="showPage('contact')" id="nav-contact">İletişim & Konum</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 1. SAYFA: ANA SAYFA -->
+    <div id="home" class="page active">
+        <section class="hero">
+            <h1>Sanayide Güvenilir <span>Bakım & Onarım</span></h1>
+            <p>Uzman işçilik, yeni nesil test cihazları ve şeffaf fiyat politikasıyla aracınız emin ellerde.</p>
+            <div>
+                <a href="tel:05551234567" class="btn btn-primary">📞 Hemen Arayın</a>
+                <a onclick="showPage('contact')" class="btn btn-secondary">📍 Konum Bilgisi</a>
+            </div>
+        </section>
+
+        <div class="stats-bar">
+            <div class="stats-container">
+                <div class="stat-item"><h3>15+</h3><p>Yıllık Sektör Deneyimi</p></div>
+                <div class="stat-item"><h3>%100</h3><p>Müşteri Memnuniyeti</p></div>
+                <div class="stat-item"><h3>Garantili</h3><p>İşçilik & Yedek Parça</p></div>
+            </div>
+        </div>
+
+        <!-- İki Sütunlu Doluluk Sağlayan Yeni Blok -->
+        <div class="main-container">
+            <div class="two-column-block">
+                <div>
+                    <div class="section-header" style="margin-bottom: 20px;">
+                        <h2>Neden Bizi Tercih Etmelisiniz?</h2>
+                    </div>
+                    <p style="font-size: 15px; color: var(--text-light); line-height: 1.7; margin-bottom: 15px;">
+                        İzmit Sanayi Sitesi'ndeki modern dükkanımızda, aracınızın markası ne olursa olsun en karmaşık mekanik ve elektronik arızaları kısa sürede çözüyoruz. Sadece tamir etmiyor, sürüş güvenliğinizi koruma altına alıyoruz.
+                    </p>
+                    <p style="font-size: 15px; color: var(--text-light); line-height: 1.7;">
+                        ✔ Son teknoloji arıza tespit yazılımları<br>
+                        ✔ Bekletmeden hızlı servis kaydı ve hasar analizi<br>
+                        ✔ Her aşamada telefon veya mesajla bilgilendirme
+                    </p>
+                </div>
+                <img src="https://images.unsplash.com/photo-1616788494707-ec28f08d05a1?auto=format&fit=crop&w=600&q=80" alt="Oto Servis" class="side-image">
+            </div>
+
+            <div class="section-header">
+                <h2>Verdiğimiz Teknik Hizmetler</h2>
+                <p>Aracınızın tüm mekanik ve elektronik ihtiyaçlarına profesyonel çözümler.</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card"><span class="service-icon">⚙️</span><h3>Motor Bakım</h3><p>Periyodik motor revizyonları, triger setleri, debriyaj (baskı balata) onarımları ve genel tamir.</p></div>
+                <div class="service-card"><span class="service-icon">💻</span><h3>Mekanik Onarım</h3><p>Aracınızın elektronik sistemindeki tüm gizli hatalar modern arıza tespit cihazlarıyla taranır.</p></div>
+                <div class="service-card"><span class="service-icon">🛢️</span><h3>Elektrik Arıza</h3><p>Motor yağı, filtre değişimleri. Antifriz, fren hidroliği ve sıvı seviyelerinin titizlikle kontrolü.</p></div>
+                <div class="service-card"><span class="service-icon">⚡</span><h3>Klima Bakım Gaz</h3><p>Akü ölçüm ve değişimleri, marş/şarj dinamosu onarımları, aydınlatma ve tesisat çözümleri.</p></div>
+                <div class="service-card"><span class="service-icon">🛑</span><h3>Diagnostik Arıza Tespit</h3><p>Disk ve balata değişimleri, amortisör kontrolleri, rot ve yürüyen aksam tıkırtılarının giderilmesi.</p></div>
+                <div class="service-card"><span class="service-icon">❄️</span><h3>Fren Sistemi</h3><p>Klima gazı dolumu, sistem kaçak testleri ve yaz/kış konforu için kompresör revizyonu.</p></div>
+            </div>
+        </div>
+
+        <div class="cta-strip">
+            <h3>Yolda Mı Kaldınız Veya <span>Bakım Zamanınız</span> Mı Geldi?</h3>
+            <p>Zaman kaybetmeden profesyonel teknik destek almak için bizimle doğrudan iletişime geçin.</p>
+            <a href="tel:0530 018 1041" class="btn btn-primary">📞 Ustayı Ara: 0530 018 1041</a>
+        </div>
+
+        <!-- Sıkça Sorulan Sorular -->
+        <div class="main-container">
+            <div class="section-header" style="text-align: center;">
+                <h2>Sıkça Sorulan Sorular</h2>
+                <p>Servis süreçlerimiz hakkında en çok merak edilenler.</p>
+            </div>
+            <div class="faq-item">
+                <details>
+                    <summary>Periyodik bakım işlemleri ne kadar sürüyor?</summary>
+                    <p>Standart bir motor yağı ve filtre değişim periyodik bakımı, dükkanımızın yoğunluğuna bağlı olarak ortalama 45 ila 60 dakika arasında tamamlanmaktadır.</p>
+                </details>
+            </div>
+            <div class="faq-item">
+                <details>
+                    <summary>Değiştirilen parçalar garantili mi?</summary>
+                    <p>Evet, servisimizde kullandığımız tüm yedek parçalar üretici onaylı olup, hem parça hem de işçilik garantisi altındadır.</p>
+                </details>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. SAYFA: HİZMET STANDARTLARI -->
+    <div id="about" class="page">
+        <div class="main-container">
+            <div class="two-column-block" style="margin-top: 20px;">
+                <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80" alt="Kalite Standartları" class="side-image">
+                <div>
+                    <div class="section-header" style="margin-bottom: 25px;">
+                        <h2>Hizmet Standartlarımız</h2>
+                        <p>Aracınıza uyguladığımız şeffaf ve profesyonel adımlar.</p>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 20px;">
+                        <div>
+                            <span style="color:var(--accent); font-weight:bold; font-size:12px;">01. ÖN İNCELEME & ONAY</span>
+                            <h4 style="margin:4px 0;">Sürpriz Maliyet Yok</h4>
+                            <p style="font-size:14px; color:var(--text-light);">Arıza bilgisayarla netleştirilir, masraf çıkarılır ve siz onay vermeden asla tamire başlanmaz.</p>
+                        </div>
+                        <div>
+                            <span style="color:var(--accent); font-weight:bold; font-size:12px;">02. ORİJİNAL PARÇA</span>
+                            <h4 style="margin:4px 0;">Uzun Ömürlü Güvence</h4>
+                            <p style="font-size:14px; color:var(--text-light);">Sürüş emniyetiniz için kalitesiz, faturasız veya merdiven altı yan sanayi ürünler kullanılmaz.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. SAYFA: İLETİŞİM -->
+    <div id="contact" class="page">
+        <div class="main-container">
+            <div class="section-header">
+                <h2>İletişim & Konum Bilgileri</h2>
+                <p>Bizimle telefonla görüşebilir veya harita üzerinden dükkanımıza anında yol tarifi alabilirsiniz.</p>
+            </div>
+
+            <div class="contact-wrapper">
+                <form class="contact-form" onsubmit="event.preventDefault(); alert('Talebiniz alındı.');">
+                    <div class="form-group"><label>Adınız Soyadınız</label><input type="text" placeholder="Örn: Ahmet Yılmaz" required></div>
+                    <div class="form-group"><label>Telefon Numaranız</label><input type="tel" placeholder="Örn: 0555 123 45 67" required></div>
+                    <div class="form-group"><label>Aracınız ve Şikayetiniz</label><textarea rows="4" placeholder="Şikayetinizi kısaca yazın..." required></textarea></div>
+                    <button type="submit" class="btn btn-primary" style="border:none; width:100%; cursor:pointer; justify-content:center;">Talep Gönder</button>
+                </form>
+
+                <div class="map-container">
+                    <!-- GOOGLE HARİTA KODUNU BURAYA YAPIŞTIRACAKSIN -->
+                     <iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3022.7224733322996!2d29.95655817602743!3d40.7461318713885!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zNDDCsDQ0JzQ2LjEiTiAyOcKwNTcnMzIuOSJF!5e0!3m2!1str!2str!4v1783262403678!5m2!1str!2str" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                    <div style="padding: 60px 20px; text-align: center; color: var(--text-light); font-size: 14px;">
+                        📍 Canlı Google Haritası Burada Görünecek.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gelişmiş Kurumsal Footer (Boşluğu Kapatan Son Dokunuş) -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>İzmit Sanayi Otomotiv</h4>
+                <p>Aracınız için sanayide kurumsal, şeffaf ve profesyonel yeni nesil teknik servis hizmeti sunuyoruz.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Hızlı İletişim</h4>
+                <p>📞 <span>Telefon:</span> 0555 123 45 67</p>
+                <p>📍 <span>Adres:</span> İzmit Sanayi Sitesi, X. Blok, İzmit</p>
+            </div>
+            <div class="footer-col">
+                <h4>Çalışma Saatleri</h4>
+                <p>Pazartesi - Cumartesi: 08:30 - 19:00</p>
+                <p>Pazar: Kapalı</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 İzmit Sanayi Otomotiv. Tüm Hakları Saklıdır.</p>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.querySelectorAll('nav a').forEach(link => link.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            document.getElementById('nav-' + pageId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
